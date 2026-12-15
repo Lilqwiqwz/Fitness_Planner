@@ -1,0 +1,14 @@
+# Java compiled files and build output
+*.class
+/out/
+/build/
+/target/
+/.gradle/
+
+# IntelliJ IDEA project and local workspace files
+/.idea/
+*.iml
+
+# JVM crash logs
+hs_err_pid*
+replay_pid*
