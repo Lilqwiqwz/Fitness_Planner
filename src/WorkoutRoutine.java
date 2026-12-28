@@ -1,43 +1,39 @@
 import java.util.Objects;
 
-public class WorkoutRoutine {
-    private String name;
-    private String exerciseType;
-    private int durationMinutes;
+public abstract class WorkoutRoutine {
+    private final String name;
+    private final int durationMinutes;
 
-    public WorkoutRoutine(String name, String exerciseType, int durationMinutes) {
-        this.name = name;
-        this.exerciseType = exerciseType;
+    protected WorkoutRoutine(String name, int durationMinutes) {
+        this.name = requireText(name, "name");
+        if (durationMinutes <= 0) {
+            throw new IllegalArgumentException("durationMinutes must be greater than zero");
+        }
         this.durationMinutes = durationMinutes;
+    }
+
+    private static String requireText(String value, String fieldName) {
+        Objects.requireNonNull(value, fieldName + " must not be null");
+        String trimmedValue = value.trim();
+        if (trimmedValue.isEmpty()) {
+            throw new IllegalArgumentException(fieldName + " must not be blank");
+        }
+        return trimmedValue;
     }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getExerciseType() {
-        return exerciseType;
-    }
-
-    public void setExerciseType(String exerciseType) {
-        this.exerciseType = exerciseType;
-    }
-
     public int getDurationMinutes() {
         return durationMinutes;
     }
 
-    public void setDurationMinutes(int durationMinutes) {
-        this.durationMinutes = durationMinutes;
-    }
+    public abstract String getExerciseType();
 
     @Override
     public String toString() {
-        return name + " (" + exerciseType + ", " + durationMinutes + " min)";
+        return name + " (" + getExerciseType() + ", " + durationMinutes + " min)";
     }
 
     @Override
@@ -45,17 +41,16 @@ public class WorkoutRoutine {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof WorkoutRoutine)) {
+        if (other == null || getClass() != other.getClass()) {
             return false;
         }
         WorkoutRoutine that = (WorkoutRoutine) other;
         return durationMinutes == that.durationMinutes
-                && Objects.equals(name, that.name)
-                && Objects.equals(exerciseType, that.exerciseType);
+                && Objects.equals(name, that.name);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, exerciseType, durationMinutes);
+        return Objects.hash(getClass(), name, durationMinutes);
     }
 }
