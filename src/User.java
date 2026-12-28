@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 public class User {
     private String name;
@@ -8,10 +10,22 @@ public class User {
     private final List<WorkoutRoutine> routines;
 
     public User(String name, int age, String fitnessGoal) {
-        this.name = name;
+        this.name = requireText(name, "name");
+        if (age <= 0) {
+            throw new IllegalArgumentException("age must be greater than zero");
+        }
         this.age = age;
-        this.fitnessGoal = fitnessGoal;
+        this.fitnessGoal = requireText(fitnessGoal, "fitnessGoal");
         this.routines = new ArrayList<WorkoutRoutine>();
+    }
+
+    private static String requireText(String value, String fieldName) {
+        Objects.requireNonNull(value, fieldName + " must not be null");
+        String trimmedValue = value.trim();
+        if (trimmedValue.isEmpty()) {
+            throw new IllegalArgumentException(fieldName + " must not be blank");
+        }
+        return trimmedValue;
     }
 
     public String getName() {
@@ -19,7 +33,7 @@ public class User {
     }
 
     public void setName(String name) {
-        this.name = name;
+        this.name = requireText(name, "name");
     }
 
     public int getAge() {
@@ -27,6 +41,9 @@ public class User {
     }
 
     public void setAge(int age) {
+        if (age <= 0) {
+            throw new IllegalArgumentException("age must be greater than zero");
+        }
         this.age = age;
     }
 
@@ -35,15 +52,15 @@ public class User {
     }
 
     public void setFitnessGoal(String fitnessGoal) {
-        this.fitnessGoal = fitnessGoal;
+        this.fitnessGoal = requireText(fitnessGoal, "fitnessGoal");
     }
 
     public List<WorkoutRoutine> getRoutines() {
-        return routines;
+        return Collections.unmodifiableList(new ArrayList<WorkoutRoutine>(routines));
     }
 
     public void addRoutine(WorkoutRoutine routine) {
-        routines.add(routine);
+        routines.add(Objects.requireNonNull(routine, "routine must not be null"));
     }
 
     @Override

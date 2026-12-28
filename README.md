@@ -1,4 +1,4 @@
-# Fitness Quest Planner
+# Fitness Planner
 
 A Java console application for planning workouts and practicing object-oriented programming.
 
@@ -6,33 +6,41 @@ A Java console application for planning workouts and practicing object-oriented 
 **Group:** ST2602  
 **Language:** Java 21
 
-## About the project
+## Assignment 2
 
-The current version lets you create users and add a list of workout routines to each user. The application displays users and their routines, and demonstrates comparing workout routines by their field values.
+The application demonstrates the main object-oriented programming requirements using a fitness planner:
 
-The project includes the `User` and `WorkoutRoutine` classes, with fields, constructors, getters/setters, and text representations. `FitnessApp` contains the `main` entry point and example usage. A user's list of routines demonstrates the relationship between objects.
+- **Data abstraction and encapsulation:** `WorkoutRoutine` keeps its common data private and immutable. `WorkoutPool` keeps its collection private and returns read-only copies; `User` also protects its routine list.
+- **Inheritance and polymorphism:** `StrengthWorkout` and `CardioWorkout` extend the abstract `WorkoutRoutine`. The pool stores base-class references, while overridden methods provide each workout's type and text representation.
+- **Organized data pool:** `WorkoutPool` manages workout objects and provides type filtering, case-insensitive name search, and sorting by duration or name.
+- **Object methods:** the workout classes override `toString()`, `equals()`, and `hashCode()`. Equality includes both the shared workout data and the specialized data.
 
 ## Project structure
 
 ```text
-Fitness Quest Planner/
+Fitness Planner/
 ├── src/
-│   ├── FitnessApp.java      # Application entry point and usage examples
-│   ├── User.java            # User and their workout routines
-│   └── WorkoutRoutine.java  # Workout routine model
+│   ├── FitnessApp.java       # Entry point and examples of pool operations
+│   ├── User.java             # User and their workout routines
+│   ├── WorkoutRoutine.java   # Abstract base class
+│   ├── StrengthWorkout.java  # Strength workout specialization
+│   ├── CardioWorkout.java    # Cardio workout specialization
+│   └── WorkoutPool.java      # Encapsulated workout collection
 ├── .gitignore
 └── README.md
 ```
 
-## Possible future improvements
+## Compile and run
 
-These are ideas for future development, not features of the current version:
+From the project root, using a JDK:
 
-- let users enter and customize workout routines;
-- save workout history;
-- add XP, levels, and workout streaks;
-- add friend competitions and a leaderboard.
+```powershell
+javac -d out src\*.java
+java -cp out FitnessApp
+```
 
-## Use of AI
+The same commands work in a terminal that uses `/` as its path separator by replacing `src\*.java` with `src/*.java`.
 
-AI assisted with the initial source code, explanations of the concepts used, and checking the program by compiling and running it.
+## Try the examples
+
+Running `FitnessApp` displays users and their workouts, compares equal and unequal workout objects, lists the pool, filters by workout type, searches workout names, and sorts workouts by duration. `WorkoutPool` also includes a `sortByName()` operation for callers to try.
